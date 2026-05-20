@@ -1,0 +1,39 @@
+{
+  "name": "jisce-assistant-slm",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Domain restricted JISCE College Assistant AI using React, Express, MongoDB, RAG and open-source SLM tooling",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/src/index.js",
+    "server:dev": "nodemon server/src/index.js",
+    "ai": "python ai/rag_service.py",
+    "index:data": "python ai/build_vector_store.py --dataset src/data/collegeData.js",
+    "train": "python ai/finetune_qlora.py --dataset ai/data/training_samples.jsonl"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "mongoose": "^8.9.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "nodemon": "^3.1.9",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.2"
+  }
+}
